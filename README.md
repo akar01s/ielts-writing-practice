@@ -2,6 +2,17 @@
 
 A single-page writing practice app for IELTS Academic. The question sits above a lined answer area. Attach a screenshot of the whole question and its graph to keep it visible as you scroll.
 
+
+IELTS Write is a free, static IELTS Writing practice simulator. It is designed for candidates who want a writing space that feels closer to the real computer-delivered IELTS exam: no spell check, no autocorrect, no autocomplete, no grammar suggestions, a live word count, and IELTS-style timers.
+
+Created by Akar Sardar Mina. Frontend refinement and UI/UX polish by Chat_GPT.
+
+#Live website: (https://akar01s.github.io/ielts-writing-practice/)
+
+#my_account: https://github.com/akar01s
+
+Features
+
 ## Start a session
 
 1. Open `index.html` in a modern browser. No installation, server or internet connection is required.
