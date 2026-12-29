@@ -1,0 +1,757 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Free IELTS Writing Practice Simulator</title>
+
+    <meta
+      name="description"
+      content="Practice IELTS Academic Writing Task 1 and Task 2 online for free with a realistic timer, live word count, graph uploads and no spelling corrections."
+    />
+
+    <meta name="author" content="Akar Sardar Mina" />
+
+    <meta name="robots" content="index, follow" />
+
+    <link
+      rel="canonical"
+      href="https://akar01s.github.io/ielts-writing-practice/"
+    />
+
+    <meta property="og:title" content="Free IELTS Writing Practice Simulator" />
+
+    <meta
+      property="og:description"
+      content="Practice IELTS Writing Task 1 and Task 2 with a timer, word counter and image upload."
+    />
+
+    <meta property="og:type" content="website" />
+
+    <meta
+      property="og:url"
+      content="https://akar01s.github.io/ielts-writing-practice/"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      :root {
+        --text: #382831;
+        --accent: #a53e21;
+        --rule: #e2d5c4;
+        --paper: #fffdf7;
+        --bar: 80px;
+      }
+      body {
+        margin: 0;
+        color: var(--text);
+        background: #f3eadd;
+        font:
+          16px Arial,
+          sans-serif;
+      }
+      main {
+        width: 94%;
+        max-width: 990px;
+        margin: 24px auto 14vh;
+        background: var(--paper);
+        box-shadow: 0 8px 34px #49251113;
+        border-radius: 18px;
+        overflow-anchor: none;
+      }
+      header,
+      .cluster,
+      .heading,
+      footer,
+      button {
+        display: flex;
+        align-items: center;
+      }
+      header,
+      .heading,
+      footer {
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+      header {
+        background: #392832;
+        color: #fff9ed;
+        padding: 16px 24px;
+        position: sticky;
+        top: 0;
+        z-index: 3;
+        border-radius: 16px 16px 0 0;
+        gap: 12px;
+      }
+      .cluster {
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .brand {
+        font-size: 23px;
+        font-weight: bold;
+        letter-spacing: -1px;
+        margin-right: 18px;
+      }
+      svg {
+        width: 18px;
+        height: 18px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.7;
+        stroke-linejoin: round;
+        stroke-linecap: round;
+      }
+      .brand svg {
+        width: 30px;
+        height: 30px;
+        color: #ffb785;
+      }
+      button,
+      select {
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+        background: none;
+        border: 0;
+        padding: 8px;
+        font-size: 14px;
+        border-radius: 7px;
+        gap: 7px;
+      }
+      select {
+        background: #503c46;
+        border: 1px solid #816a71;
+        padding: 10px;
+      }
+      button:hover {
+        background: #9e674719;
+      }
+      header button:hover {
+        background: #ffffff18;
+      }
+      :focus-visible {
+        outline: 3px solid #dc8750;
+        outline-offset: 2px;
+      }
+      #watch {
+        font-variant-numeric: tabular-nums;
+        font-size: 25px;
+        letter-spacing: 1px;
+        margin-right: 10px;
+      }
+      #watch.soon {
+        color: #ffc58c;
+      }
+      #watch.last {
+        color: #ff9f9f;
+      }
+      #run {
+        justify-content: center;
+        background: #ffb785;
+        color: #39221b;
+        font-weight: bold;
+        min-width: 94px;
+        padding: 11px;
+      }
+      #run:hover {
+        background: #ffccaa;
+      }
+      #run:disabled {
+        opacity: 0.63;
+        cursor: default;
+      }
+      article {
+        padding: 0 4.6% 24px;
+      }
+      .heading {
+        padding: 24px 0 13px;
+        gap: 6px;
+      }
+      h2 {
+        display: flex;
+        align-items: center;
+        font-size: 20px;
+        font-weight: 500;
+        gap: 12px;
+        margin: 0;
+      }
+      small {
+        font: bold 12px Arial;
+        color: var(--accent);
+        letter-spacing: 1px;
+        border-right: 1px solid #ccb8a3;
+        padding: 4px 12px 4px 0;
+      }
+      article button {
+        color: #754738;
+      }
+      #attach {
+        background: #f9e7d7;
+        color: #873518;
+        padding: 9px 12px;
+      }
+      #attach:hover {
+        background: #f2d8bf;
+      }
+      textarea {
+        width: 100%;
+        display: block;
+        border: 0;
+        color: var(--text);
+        font:
+          17px/30px Arial,
+          sans-serif;
+        padding: 0;
+        resize: none;
+        overflow: hidden;
+        background: transparent;
+        border-radius: 0;
+        scroll-margin-top: var(--bar);
+      }
+      textarea::placeholder {
+        color: #83766e;
+        opacity: 1;
+      }
+      textarea:focus {
+        outline: none;
+      }
+      #prompt {
+        min-height: 60px;
+        font-size: 16px;
+      }
+      #essay {
+        min-height: 210px;
+        background: repeating-linear-gradient(
+          transparent 0,
+          transparent 29px,
+          #eae1d5 29px,
+          #eae1d5 30px
+        );
+      }
+      section:focus-within small {
+        border-color: var(--accent);
+      }
+      section + figure {
+        margin: 0;
+      }
+      #sheet {
+        position: sticky;
+        top: var(--bar);
+        z-index: 1;
+        background: var(--paper);
+        padding: 8px 0;
+        border-bottom: 1px solid var(--rule);
+      }
+      #expand {
+        padding: 0;
+        width: 100%;
+        background: white;
+        justify-content: center;
+        cursor: zoom-in;
+      }
+      img {
+        max-width: 100%;
+        display: block;
+        object-fit: contain;
+      }
+      #photo {
+        max-height: 36vh;
+      }
+      #response {
+        border-top: 1px solid var(--rule);
+        margin-top: 20px;
+      }
+      #sheet:not([hidden]) + #response {
+        border: 0;
+        margin-top: 0;
+      }
+      footer {
+        padding-top: 16px;
+        color: #6d6058;
+        font-size: 14px;
+        gap: 8px;
+      }
+      meter {
+        accent-color: var(--accent);
+        width: 106px;
+        height: 10px;
+      }
+      meter::-webkit-meter-bar {
+        background: #eaded0;
+        border: 0;
+      }
+      meter::-webkit-meter-optimum-value {
+        background: #b95430;
+      }
+      #count {
+        font-weight: bold;
+        color: var(--text);
+      }
+      #full {
+        position: fixed;
+        inset: 0;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 5;
+        background: #251b20f5;
+        overflow: auto;
+        padding: 12px;
+      }
+      #full button {
+        position: sticky;
+        left: 0;
+        top: 0;
+        background: var(--paper);
+        margin-bottom: 10px;
+      }
+      #full img {
+        margin: auto;
+        max-width: none;
+        width: max(100%, 950px);
+        cursor: zoom-out;
+      }
+      #notice {
+        position: fixed;
+        bottom: 3%;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 6;
+        padding: 12px 18px;
+        border-radius: 8px;
+        color: white;
+        background: #392832;
+        text-align: center;
+      }
+      #notice:empty {
+        display: none;
+      }
+      @media (max-width: 680px) {
+        main {
+          margin: 0 auto 12vh;
+          width: 100%;
+        }
+        header {
+          padding: 10px 4%;
+          border-radius: 0;
+          gap: 6px;
+        }
+        header > .cluster {
+          width: 100%;
+          justify-content: space-between;
+        }
+        .heading {
+          padding-top: 15px;
+        }
+        h2 {
+          font-size: 18px;
+          gap: 7px;
+        }
+        small {
+          padding-right: 7px;
+        }
+        .cluster {
+          gap: 4px;
+        }
+        button,
+        #attach {
+          font-size: 13px;
+          padding: 7px;
+        }
+        #watch {
+          font-size: 22px;
+        }
+        #run {
+          padding: 9px;
+        }
+        #photo {
+          max-height: 30vh;
+        }
+        meter {
+          width: 74px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="cluster">
+          <div class="cluster brand">
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <path
+                d="M4 6h13M4 6v22h21V16M10 21l2-6L24 3l5 5-12 12-7 1ZM21 6l5 5M12 15l5 5"
+              /></svg
+            >IELTS Writing_By Akar
+          </div>
+          <select id="mode" aria-label="Writing task">
+            <option value="20">Task 1 · 20 min</option>
+            <option value="40">Task 2 · 40 min</option>
+          </select>
+        </div>
+        <div class="cluster">
+          <output id="watch" role="timer" aria-live="off">20:00</output>
+          <button id="run">Start</button
+          ><button id="restart">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 10a8 8 0 1 1 1 7M4 4v6h6" /></svg
+            >Reset
+          </button>
+        </div>
+      </header>
+      <article>
+        <section>
+          <div class="heading">
+            <h2><small>01</small><label for="prompt">Question</label></h2>
+            <div class="cluster">
+              <input
+                id="pick"
+                type="file"
+                hidden
+                accept="image/jpeg,image/png,image/webp,image/gif,image/avif"
+              />
+              <button id="attach">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="16" rx="3" />
+                  <circle cx="9" cy="10" r="2" />
+                  <path d="m5 19 5-5 3 3 4-6 4 5" /></svg
+                ><span id="caption">Add image</span>
+              </button>
+              <button id="detach" hidden>Remove image</button
+              ><button id="wipe" aria-label="Clear question and image">
+                Clear
+              </button>
+            </div>
+          </div>
+          <textarea
+            id="prompt"
+            rows="1"
+            placeholder="Type or paste a question, or add a screenshot."
+            spellcheck="false"
+            autocorrect="off"
+            autocomplete="off"
+            autocapitalize="off"
+          ></textarea>
+        </section>
+        <figure id="sheet" hidden>
+          <button
+            id="expand"
+            aria-label="Enlarge question image"
+            title="Click to enlarge"
+          >
+            <img id="photo" alt="Question and graph" />
+          </button>
+        </figure>
+        <section id="response">
+          <div class="heading">
+            <h2><small>02</small><label for="essay">Answer</label></h2>
+            <div class="cluster">
+              <button id="copy">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="8" y="8" width="12" height="13" rx="2" />
+                  <path d="M15 5V3H4v13h1" /></svg
+                >Copy</button
+              ><button id="erase" aria-label="Clear answer">Clear</button>
+            </div>
+          </div>
+          <textarea
+            rows="1"
+            id="essay"
+            readonly
+            placeholder="Start the timer to write your answer."
+            spellcheck="false"
+            autocorrect="off"
+            autocomplete="off"
+            autocapitalize="off"
+            data-gramm="false"
+            data-gramm_editor="false"
+            data-enable-grammarly="false"
+            data-lt-active="false"
+            data-ms-editor="false"
+          ></textarea>
+          <footer>
+            <div class="cluster">
+              <span><span id="count">0</span> words</span
+              ><meter
+                id="progress"
+                min="0"
+                max="150"
+                value="0"
+                aria-label="Word target progress"
+              ></meter
+              ><span id="goal">150 minimum</span>
+            </div>
+            <span id="state">Ready</span>
+          </footer>
+        </section>
+      </article>
+    </main>
+    <div
+      id="full"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Question image"
+      hidden
+    >
+      <button id="back">Close ×</button><img id="detail" alt="Full question" />
+    </div>
+    <div id="notice" role="status"></div>
+    <script>
+      "use strict";
+      const get = (name) => document.getElementById(name);
+      const paper = get("essay"),
+        question = get("prompt"),
+        task = get("mode");
+      let messageTimeout;
+      function announce(message) {
+        clearTimeout(messageTimeout);
+        get("notice").textContent = message;
+        messageTimeout = setTimeout(
+          () => (get("notice").textContent = ""),
+          2800,
+        );
+      }
+
+      // A hidden measuring field avoids collapsing the active field while typing.
+      const ruler = document.createElement("textarea");
+      ruler.style.cssText =
+        "position:fixed;left:-200vw;top:0;visibility:hidden;height:0;min-height:0";
+      ruler.tabIndex = -1;
+      document.body.append(ruler);
+      function measure(field) {
+        ruler.style.width = field.clientWidth + "px";
+        ruler.style.font = getComputedStyle(field).font;
+        ruler.value = field.value;
+        field.style.height = ruler.scrollHeight + "px";
+      }
+      function layout() {
+        document.documentElement.style.setProperty(
+          "--bar",
+          document.querySelector("header").offsetHeight + "px",
+        );
+        measure(question);
+        measure(paper);
+      }
+      function tally() {
+        const n = (
+          paper.value.match(/[\p{L}\p{N}]+(?:[’'\-.,][\p{L}\p{N}]+)*/gu) || []
+        ).length;
+        get("count").textContent = n;
+        get("progress").value = Math.min(n, get("progress").max);
+        measure(paper);
+      }
+      paper.oninput = tally;
+      question.oninput = () => measure(question);
+      window.addEventListener("resize", layout);
+      window.addEventListener("pageshow", layout);
+
+      // Use elapsed time so a background tab does not slow the clock.
+      let minutes, remaining, deadline, tick, phase;
+      function paintClock() {
+        const s = Math.ceil(remaining / 1000);
+        const clock = get("watch");
+        clock.textContent = [Math.floor(s / 60), s % 60]
+          .map((v) => String(v).padStart(2, "0"))
+          .join(":");
+        clock.className = s <= 120 ? "last" : s <= 300 ? "soon" : "";
+      }
+      function enter(next) {
+        phase = next;
+        paper.readOnly = next !== "Writing";
+        get("state").textContent = next;
+        get("run").textContent = {
+          Ready: "Start",
+          Writing: "Pause",
+          Paused: "Resume",
+          Finished: "Finished",
+        }[next];
+        get("run").disabled = next === "Finished";
+        paper.placeholder =
+          next === "Ready"
+            ? "Start the timer to write your answer."
+            : next === "Writing"
+              ? "Write your answer here."
+              : next;
+        paintClock();
+      }
+      function sync() {
+        if (phase !== "Writing") return;
+        const previous = remaining;
+        remaining = Math.max(0, deadline - Date.now());
+        paintClock();
+        if (!remaining) {
+          clearInterval(tick);
+          enter("Finished");
+          announce("Time is up. You can still copy your answer.");
+        } else if (previous > 120000 && remaining <= 120000)
+          announce("2 minutes left");
+        else if (previous > 300000 && remaining <= 300000)
+          announce("5 minutes left");
+      }
+      function initialize() {
+        clearInterval(tick);
+        minutes = Number(task.value);
+        remaining = minutes * 60000;
+        const minimum = minutes === 20 ? 150 : 250;
+        get("goal").textContent = minimum + " minimum";
+        get("progress").max = minimum;
+        paper.value = "";
+        enter("Ready");
+        tally();
+      }
+      get("run").onclick = () => {
+        if (phase === "Writing") {
+          sync();
+          clearInterval(tick);
+          if (remaining) enter("Paused");
+        } else if (remaining) {
+          deadline = Date.now() + remaining;
+          enter("Writing");
+          tick = setInterval(sync, 200);
+          paper.focus({ preventScroll: true });
+          if (paper.getBoundingClientRect().top > innerHeight - 50)
+            paper.scrollIntoView({ block: "center" });
+        }
+      };
+      document.addEventListener("visibilitychange", sync);
+      paper.onbeforeinput = (event) => {
+        sync();
+        if (paper.readOnly) event.preventDefault();
+      };
+      function restart() {
+        if (paper.value && !confirm("Clear your answer and reset the clock?")) {
+          task.value = String(minutes);
+          return;
+        }
+        initialize();
+      }
+      task.onchange = restart;
+      get("restart").onclick = restart;
+      get("erase").onclick = () => {
+        if (!paper.value || !confirm("Clear the answer?")) return;
+        paper.value = "";
+        tally();
+        if (!paper.readOnly) paper.focus();
+      };
+      get("copy").onclick = async () => {
+        if (!paper.value) return announce("Your answer is empty.");
+        try {
+          await navigator.clipboard.writeText(paper.value);
+        } catch {
+          paper.focus();
+          paper.select();
+          if (!document.execCommand("copy"))
+            return announce("Text selected. Press Ctrl+C to copy.");
+        }
+        announce("Answer copied");
+      };
+
+      // Keep images in this tab only. Decode replacements before dropping the old image.
+      let revision = 0;
+      const picker = get("pick");
+      function displayImage(source) {
+        const present = Boolean(source);
+        get("sheet").hidden = get("detach").hidden = !present;
+        get("caption").textContent = present ? "Replace image" : "Add image";
+        if (present) get("photo").src = source;
+        else get("photo").removeAttribute("src");
+        question.style.minHeight = present ? "30px" : "";
+        layout();
+      }
+      get("attach").onclick = () => picker.click();
+      picker.onchange = () => {
+        const file = picker.files[0];
+        picker.value = "";
+        if (!file) return;
+        const id = ++revision;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const candidate = new Image();
+          candidate.onload = () => {
+            if (id === revision) displayImage(candidate.src);
+          };
+          candidate.onerror = () => {
+            if (id === revision)
+              announce("Choose a valid PNG, JPEG or WebP image.");
+          };
+          candidate.src = reader.result;
+        };
+        reader.onerror = () => announce("Image could not be read.");
+        reader.readAsDataURL(file);
+      };
+      get("detach").onclick = () => {
+        revision++;
+        displayImage(null);
+      };
+      get("wipe").onclick = () => {
+        question.value = "";
+        get("detach").click();
+        question.focus();
+      };
+      const overlay = get("full");
+      function zoom(open) {
+        overlay.hidden = !open;
+        document.body.style.overflow = open ? "hidden" : "";
+        document.querySelector("main").inert = open;
+        if (open) {
+          get("detail").src = get("photo").src;
+          overlay.scrollTop = overlay.scrollLeft = 0;
+          get("back").focus();
+        } else {
+          get("detail").removeAttribute("src");
+          get("expand").focus({ preventScroll: true });
+        }
+      }
+      get("expand").onclick = () => zoom(true);
+      overlay.onclick = () => zoom(false);
+      document.onkeydown = (event) => {
+        if (!overlay.hidden) {
+          if (event.key === "Escape") zoom(false);
+          if (event.key === "Tab") event.preventDefault();
+        } else if ((event.ctrlKey || event.metaKey) && event.key === "Enter")
+          paper.focus();
+      };
+      task.value = "20";
+      initialize();
+      layout();
+    </script>
+
+    <div style="text-align: center; padding: 20px 0">
+      <a
+        href="https://github.com/akar01s"
+        target="_blank"
+        rel="noopener noreferrer"
+        style="
+          display: inline-block;
+          padding: 8px 18px;
+          background: #f9e7d7;
+          color: #754738;
+          border: 1px solid #e2d5c4;
+          border-radius: 20px;
+          font:
+            13px Arial,
+            sans-serif;
+          text-decoration: none;
+          transition: all 0.3s ease;
+        "
+        onmouseover="
+          this.style.background = '#392832';
+          this.style.color = '#fffdf7';
+        "
+        onmouseout="
+          this.style.background = '#f9e7d7';
+          this.style.color = '#754738';
+        "
+      >
+        Akar Sardar Mina
+      </a>
+    </div>
+  </body>
+</html>
